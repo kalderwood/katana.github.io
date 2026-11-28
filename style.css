@@ -2597,3 +2597,7 @@ main.contact-page .about-text .cv-page, main.contact-page .about-text .cv-left {
 
 /* LATEST 188: About email text smaller */
 .about.solo .about-links .email { font-size: 0.82rem; letter-spacing: 0.02em; }
+
+/* LATEST 189: Download CV is a booklet-style button under the About photo credit */
+.about.solo .about-links .book-btn { margin: 0.2rem 0 0.3rem; padding: 0.35rem 1rem; font-size: 0.66rem; }
+@media (min-width: 44.01rem) { .about.solo .about-image img.about-cutout { max-height: calc(100dvh - var(--header-h, 5rem) - 15.6rem); } }
