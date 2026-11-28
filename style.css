@@ -2594,3 +2594,6 @@ main.contact-page .about-text .cv-page, main.contact-page .about-text .cv-left {
 .about.solo .about-image img.about-cutout { display: block; margin-bottom: 0 !important; }
 .about.solo .about-image figcaption.about-links { margin-top: 0.3rem !important; }
 .about.solo .about-links .photog { margin: 0 0 0.6rem; line-height: 1.2; }
+
+/* LATEST 188: About email text smaller */
+.about.solo .about-links .email { font-size: 0.82rem; letter-spacing: 0.02em; }
