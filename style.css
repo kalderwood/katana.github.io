@@ -2676,3 +2676,14 @@ main.contact-page .about-text .cv-page, main.contact-page .about-text .cv-left {
 /* LATEST 195: contact photo removed (saved, commented out, in contact.html) - the reviews take the whole page */
 main.contact-page { grid-template-columns: minmax(0, 64rem) !important; justify-content: center; }
 main.contact-page .about-text { margin-top: 3rem; max-width: 100%; }
+
+/* LATEST 196: reviews sit under the About text (moved from the Contact page, which is retired) */
+@media (min-width: 44.01rem) {
+  main.about.solo .about-reviews { grid-column: 2; min-width: 0; max-width: var(--tw); margin-top: 1.6rem; }
+}
+main.about.solo .about-reviews .cv-page, main.about.solo .about-reviews .cv-left { width: 100%; max-width: 100%; min-width: 0; position: static; display: block; }
+main.about.solo .about-reviews .cv-reviews { width: 100%; margin: 0; padding: 0; }
+main.about.solo .about-reviews .rv-head { justify-content: flex-start; padding-right: 4rem; }
+main.about.solo .about-reviews .rv-title { text-align: left; }
+@media (max-width: 44rem) { main.about.solo .about-reviews { margin: 1.6rem 0 1rem; } }
+main.about.solo .about-reviews { margin-bottom: 4.5rem; }
