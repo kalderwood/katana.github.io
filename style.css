@@ -2616,7 +2616,9 @@ html.intro body { overflow: hidden; }
 html.intro .site-header .brand { visibility: hidden; }
 #intro { position: fixed; inset: 0; z-index: 9999; pointer-events: none; }
 #intro .intro-veil { position: absolute; inset: 0; background: #000; transition: transform 1.15s cubic-bezier(.76, 0, .24, 1); will-change: transform; }
-#intro .intro-logo { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; align-items: center; opacity: 0; transition: opacity .7s ease; mix-blend-mode: difference; }
+#intro .intro-layer { position: fixed; inset: 0; }
+#intro .intro-logo { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; align-items: center; opacity: 0; transition: opacity .7s ease; }
 #intro .intro-logo.show { opacity: 1; }
-#intro .intro-logo span { display: block; flex: none; overflow: hidden; opacity: 0; filter: brightness(0) invert(1); transition: width .45s cubic-bezier(.3, .8, .3, 1), opacity .45s ease; }
-#intro .intro-logo span.on { opacity: 1; }
+#intro .intro-logo span { display: block; flex: none; opacity: 0; transition: opacity .7s ease; }
+#intro .intro-logo span.k, #intro .intro-logo span.on { opacity: 1; }
+#intro .intro-logo.white span { filter: brightness(0) invert(1); }

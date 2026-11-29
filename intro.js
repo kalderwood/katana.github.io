@@ -1,5 +1,6 @@
-/* Opening sequence: black veil, "DBD" in the linocut letters, the rest of the name spells in,
-   then the veil peels up and the logo travels to the header corner.
+/* Opening sequence: black veil, "DBD" in the linocut letters, the three letters spread out to their
+   places in the name, the rest of the letters fill in together, then the veil peels up and the logo
+   travels to the header corner. White over the black, the logo's own blue over the white page.
    Plays once per browser session. Add ?intro to the address to replay it. */
 (function () {
   var root = document.documentElement;
@@ -7,7 +8,7 @@
   var SRC = 'images/brand-linocut.png', IW = 1500, IH = 178;
   // contiguous cuts through the wordmark: D E A D B E A T (gap) D E S I G N
   var cuts = [0, 101, 205, 300, 408, 502, 600, 703, 801, 845, 958, 1047, 1137, 1193, 1306, 1500];
-  var keep = { 0: 1, 4: 1, 9: 1 };            // D . . . B . . . . D  -> "DBD"
+  var keep = [0, 4, 9];                         // the D, B and D of "DEADBEAT DESIGN"
   var done = false;
 
   function finish() {
@@ -16,7 +17,7 @@
     root.classList.remove('intro', 'intro-live');
     var o = document.getElementById('intro'); if (o) o.remove();
   }
-  setTimeout(finish, 12000);                   // failsafe
+  setTimeout(finish, 14000);                    // failsafe
 
   var img = new Image();
   img.onload = run; img.onerror = finish;
@@ -26,52 +27,70 @@
     var fullW = Math.min(innerWidth * 0.78, 780), s = fullW / IW, h = IH * s;
 
     var veil = document.createElement('div'); veil.id = 'intro';
-    veil.innerHTML = '<div class="intro-veil"></div><div class="intro-logo" role="img" aria-label="Deadbeat Design"></div>';
+    veil.innerHTML = '<div class="intro-veil"></div>' +
+      '<div class="intro-layer lb"><div class="intro-logo blue"></div></div>' +
+      '<div class="intro-layer lw"><div class="intro-logo white"></div></div>';
     document.body.appendChild(veil);
-    var logo = veil.querySelector('.intro-logo'), panel = veil.querySelector('.intro-veil');
-    logo.style.height = h + 'px';
+    var panel = veil.querySelector('.intro-veil');
+    var lb = veil.querySelector('.lb'), lw = veil.querySelector('.lw');
+    var logos = [veil.querySelector('.intro-logo.blue'), veil.querySelector('.intro-logo.white')];
+    var spans = [];                              // [index] -> [blueSpan, whiteSpan]
 
-    var parts = [];
-    for (var i = 0; i < cuts.length - 1; i++) {
-      var sp = document.createElement('span'), w = (cuts[i + 1] - cuts[i]) * s;
-      sp.style.cssText = 'height:' + h + 'px;background-image:url(' + SRC + ');background-size:' + (IW * s) + 'px ' + h + 'px;background-position:' + (-cuts[i] * s) + 'px 0;';
-      sp.dataset.w = w;
-      if (keep[i]) { sp.style.width = w + 'px'; sp.className = 'on'; } else { sp.style.width = '0px'; }
-      logo.appendChild(sp); parts.push(sp);
-    }
-    root.classList.add('intro-live');          // overlay now covers the page
+    // compact "DBD" group, centred, then spread to the real positions
+    var sumW = 0; keep.forEach(function (i) { sumW += cuts[i + 1] - cuts[i]; });
+    var x = (IW - sumW) / 2, shift = {};
+    keep.forEach(function (i) { shift[i] = (x - cuts[i]) * s; x += cuts[i + 1] - cuts[i]; });
 
-    // centre the logo (flex handles the shifting as letters open up)
-    var T = 0;
-    function at(ms, fn) { setTimeout(fn, ms); }
-
-    at(100, function () { logo.classList.add('show'); });             // fade DBD in
-
-    // spell it out, left to right
-    var t = 1500, order = [];
-    parts.forEach(function (p, i) { if (!keep[i]) order.push(p); });
-    order.forEach(function (p, k) {
-      at(t + k * 95, function () { p.style.width = p.dataset.w + 'px'; p.classList.add('on'); });
+    logos.forEach(function (lg) {
+      lg.style.height = h + 'px';
+      for (var i = 0; i < cuts.length - 1; i++) {
+        var sp = document.createElement('span');
+        sp.style.cssText = 'width:' + ((cuts[i + 1] - cuts[i]) * s) + 'px;height:' + h + 'px;background-image:url(' + SRC + ');background-size:' + (IW * s) + 'px ' + h + 'px;background-position:' + (-cuts[i] * s) + 'px 0;';
+        if (keep.indexOf(i) > -1) { sp.className = 'k'; sp.style.transform = 'translateX(' + shift[i] + 'px)'; }
+        lg.appendChild(sp);
+        (spans[i] = spans[i] || []).push(sp);
+      }
     });
-    var spelled = t + order.length * 95 + 450;
+    lb.style.clipPath = 'inset(100% 0 0 0)';      // blue copy only shows where the page is revealed
+    root.classList.add('intro-live');            // overlay now covers the page
 
-    // peel the veil up, logo to the corner
-    at(spelled + 650, function () {
+    function at(ms, fn) { setTimeout(fn, ms); }
+    function each(fn) { logos.forEach(fn); }
+
+    at(100, function () { each(function (lg) { lg.classList.add('show'); }); });   // DBD fades in
+
+    at(1500, function () {                        // D, B, D spread out together
+      keep.forEach(function (i) { spans[i].forEach(function (sp) { sp.style.transition = 'transform .95s cubic-bezier(.65,0,.25,1)'; sp.style.transform = 'translateX(0)'; }); });
+    });
+    at(2750, function () {                        // all the other letters fill in together
+      spans.forEach(function (pair, i) { if (keep.indexOf(i) < 0) pair.forEach(function (sp) { sp.classList.add('on'); }); });
+    });
+
+    at(4300, function () {                        // peel the veil up, logo to the corner
       var brand = document.querySelector('.site-header .brand img') || document.querySelector('.site-header .brand');
-      var r = logo.getBoundingClientRect(), b = brand.getBoundingClientRect();
+      var r = logos[1].getBoundingClientRect(), b = brand.getBoundingClientRect();
       var k = b.width / r.width;
-      logo.style.transformOrigin = '0 0';
-      logo.style.left = r.left + 'px'; logo.style.top = r.top + 'px';
-      logo.style.transform = 'none';
-      logo.classList.add('fixed');
-      void logo.offsetWidth;
-      logo.style.transition = 'transform 1.15s cubic-bezier(.76,0,.24,1)';
-      logo.style.transform = 'translate(' + (b.left - r.left) + 'px,' + (b.top - r.top) + 'px) scale(' + k + ')';
+      each(function (lg) {
+        lg.style.transformOrigin = '0 0';
+        lg.style.left = r.left + 'px'; lg.style.top = r.top + 'px'; lg.style.transform = 'none';
+        lg.classList.add('fixed');
+      });
+      void veil.offsetWidth;
+      each(function (lg) {
+        lg.style.transition = 'transform 1.15s cubic-bezier(.76,0,.24,1)';
+        lg.style.transform = 'translate(' + (b.left - r.left) + 'px,' + (b.top - r.top) + 'px) scale(' + k + ')';
+      });
       panel.style.transform = 'translateY(-100%)';
+      var t0 = performance.now();
+      (function loop() {                          // white above the veil's edge, blue below it
+        var Y = Math.max(0, Math.min(innerHeight, panel.getBoundingClientRect().bottom));
+        lw.style.clipPath = 'inset(0 0 ' + (innerHeight - Y) + 'px 0)';
+        lb.style.clipPath = 'inset(' + Y + 'px 0 0 0)';
+        if (!done && performance.now() - t0 < 1500) requestAnimationFrame(loop);
+      })();
       at(1250, function () {
-        root.classList.remove('intro');                               // real logo + scrolling back
-        logo.style.transition = 'opacity .3s'; logo.style.opacity = '0';
-        at(350, finish);
+        root.classList.remove('intro');           // real logo comes back; scrolling back
+        at(60, finish);
       });
     });
   }
