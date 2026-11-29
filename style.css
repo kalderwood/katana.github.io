@@ -2613,25 +2613,31 @@ main.contact-page .about-text .cv-page, main.contact-page .about-text .cv-left {
 /* LATEST 192: opening sequence, pure CSS (no JavaScript). Plays each time the home page loads, which includes clicking the title. */
 @property --w { syntax: "<length>"; inherits: true; initial-value: 600px; }
 @property --x { syntax: "<length>"; inherits: true; initial-value: 0px; }
+@property --e { syntax: "<length>"; inherits: true; initial-value: 0px; }
 @property --y { syntax: "<length>"; inherits: true; initial-value: 0px; }
 #intro {
   --sw: min(78vw, 780px); --sx: calc((100vw - var(--sw)) / 2); --sy: calc(50vh - var(--sw) * 0.05933);
   --ew: 490.7px; --el: 3.5vw; --et: 19.9px;                 /* where the header logo sits (large screens) */
-  position: fixed; inset: 0; z-index: 9999; pointer-events: auto; animation: intro-gone .02s linear 5.6s forwards;
+  --f: 22vh; --e: calc(100vh + var(--f));
+  position: fixed; inset: 0; z-index: 9999; pointer-events: auto;
+  animation: intro-edge 1.5s cubic-bezier(.65, 0, .25, 1) 5.2s both, intro-gone .02s linear 6.8s forwards;
 }
 @keyframes intro-gone { 0%, 50% { transform: none; } 100% { transform: translateY(-300%); } }
-#intro .iv { position: absolute; inset: 0; background: #000; animation: intro-peel 1.15s cubic-bezier(.76, 0, .24, 1) 4.3s both; }
-@keyframes intro-peel { to { transform: translateY(-100%); } }
+#intro .iv { position: absolute; inset: 0; background: #000;
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(var(--e) - var(--f)), transparent var(--e));
+          mask-image: linear-gradient(to bottom, #000 calc(var(--e) - var(--f)), transparent var(--e)); }
+@keyframes intro-edge { to { --e: 0px; } }
 #intro .il { position: fixed; inset: 0; pointer-events: none; }
-#intro .lw { animation: intro-white 1.15s cubic-bezier(.76, 0, .24, 1) 4.3s both; }
-#intro .lb { clip-path: inset(100% 0 0 0); animation: intro-blue 1.15s cubic-bezier(.76, 0, .24, 1) 4.3s both; }
-@keyframes intro-white { from { clip-path: inset(0 0 0 0); } to { clip-path: inset(0 0 100% 0); } }
-@keyframes intro-blue { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
+/* white where the veil is still black, blue where the page shows through, crossfading with the soft edge */
+#intro .lw { -webkit-mask-image: linear-gradient(to bottom, #000 calc(var(--e) - var(--f)), transparent var(--e));
+                     mask-image: linear-gradient(to bottom, #000 calc(var(--e) - var(--f)), transparent var(--e)); }
+#intro .lb { -webkit-mask-image: linear-gradient(to bottom, transparent calc(var(--e) - var(--f)), #000 var(--e));
+                     mask-image: linear-gradient(to bottom, transparent calc(var(--e) - var(--f)), #000 var(--e)); }
 #intro .lg {
   --w: var(--sw); --x: var(--sx); --y: var(--sy);
   position: fixed; left: var(--x); top: var(--y); width: var(--w); height: calc(var(--w) * 0.11867);
   display: flex; opacity: 0;
-  animation: intro-in .7s ease .1s both, intro-travel 1.15s cubic-bezier(.76, 0, .24, 1) 4.3s both;
+  animation: intro-in .7s ease .1s both, intro-travel 1.5s cubic-bezier(.65, 0, .25, 1) 5.2s both;
 }
 @keyframes intro-in { to { opacity: 1; } }
 @keyframes intro-travel { from { --w: var(--sw); --x: var(--sx); --y: var(--sy); } to { --w: var(--ew); --x: var(--el); --y: var(--et); } }
@@ -2645,7 +2651,7 @@ main.contact-page .about-text .cv-page, main.contact-page .about-text .cv-left {
 #intro .lg i.k0 { --s: 596; } #intro .lg i.k4 { --s: 289; } #intro .lg i.k9 { --s: -54; }
 @keyframes intro-spread { from { transform: translateX(calc(var(--w) * var(--s) / 1500)); } to { transform: none; } }
 /* the real header logo fades in as the intro logo lands on it */
-.site-header .brand { animation: intro-brand .35s linear 5.2s both !important; }
+.intro-page .site-header .brand { animation: intro-brand .4s linear 6.35s both !important; }
 @keyframes intro-brand { from { opacity: 0; } to { opacity: 1; } }
 /* header logo position per screen size (so the intro logo lands exactly on it) */
 @media (max-width: 1500px) { #intro { --el: 25.6px; } }
@@ -2654,4 +2660,4 @@ main.contact-page .about-text .cv-page, main.contact-page .about-text .cv-left {
 @media (max-width: 840px) { #intro { --el: 11.2px; } }
 @media (max-width: 750px) { #intro { --el: 8px; } }
 @media (max-width: 704px) { #intro { --ew: calc(100vw - 80px); --el: 16px; --et: 11.2px; } }
-@media (prefers-reduced-motion: reduce) { #intro { display: none; } .site-header .brand { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { #intro { display: none; } .intro-page .site-header .brand { animation: none !important; } }
