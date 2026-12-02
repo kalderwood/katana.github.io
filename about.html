@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script src="view-choice.js"></script>
+  <meta name="robots" content="noai, noimageai">
   <title>About — Katana Calderwood</title>
   <link rel="canonical" href="https://deadbeat.design/about.html">
   <meta property="og:url" content="https://deadbeat.design/about.html">
@@ -58,7 +59,7 @@
   <!-- ===== ABOUT: edit the text here ===== -->
   <main class="about solo">
     <figure class="about-image">
-      <img class="about-cutout" src="images/about-portrait-data.webp" alt="Portrait of Katana Calderwood in a black leather jumpsuit, overlaid with a dotted cymatic wave pattern" width="877" height="1216">
+      <img class="about-cutout" draggable="false" src="images/about-portrait-data.webp" alt="Portrait of Katana Calderwood in a black leather jumpsuit, overlaid with a dotted cymatic wave pattern" width="877" height="1216">
       <figcaption class="about-links">
         <span class="photog">Photo by Mike Huberman</span>
       <a class="book-btn" href="Katana-Calderwood-CV.pdf" download>Download Curriculum Vitae</a>
@@ -164,5 +165,6 @@
       document.querySelector('.rv-next').addEventListener('click', function () { step(1); });
     })();
   </script>
+<script src="protect.js"></script>
 </body>
 </html>

@@ -2687,3 +2687,9 @@ main.about.solo .about-reviews .rv-head { justify-content: flex-start; padding-r
 main.about.solo .about-reviews .rv-title { text-align: left; }
 @media (max-width: 44rem) { main.about.solo .about-reviews { margin: 1.6rem 0 1rem; } }
 main.about.solo .about-reviews { margin-bottom: 4.5rem; }
+
+/* LATEST 197: About photo protection (with protect.js) */
+img.about-cutout { pointer-events: none; -webkit-user-drag: none; user-drag: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.about-image { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+html.shot-guard .about.solo .about-image img.about-cutout, html.shot-guard img.about-cutout { filter: brightness(0) !important; }
+@media print { img.about-cutout { display: none !important; } }
