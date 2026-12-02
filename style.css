@@ -2660,7 +2660,7 @@ main.contact-page .about-text .cv-page, main.contact-page .about-text .cv-left {
 @media (max-width: 840px) { #intro { --el: 11.2px; } }
 @media (max-width: 750px) { #intro { --el: 8px; } }
 @media (max-width: 704px) { #intro { --ew: calc(100vw - 80px); --el: 16px; --et: 11.2px; } }
-@media (prefers-reduced-motion: reduce) { #intro { display: none; } .intro-page .site-header .brand { animation: none !important; } }
+/* intro always plays (reduce-motion no longer hides it) */
 
 /* LATEST 193: About order = credit, email, CV button, then the social icons */
 .about.solo .about-links .book-btn { margin: 0.3rem 0 0.2rem; }
