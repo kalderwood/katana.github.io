@@ -2693,3 +2693,15 @@ img.about-cutout { pointer-events: none; -webkit-user-drag: none; user-drag: non
 .about-image { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
 html.shot-guard .about.solo .about-image img.about-cutout, html.shot-guard img.about-cutout { filter: brightness(0) !important; }
 @media print { img.about-cutout { display: none !important; } }
+
+/* LATEST 198: stronger, instant black-out of the About photo only (with protect.js; stays until the visitor is back on the page) */
+html.shot-guard .about.solo .about-image img.about-cutout,
+html.shot-guard img.about-cutout {
+  filter: brightness(0) !important;
+  background: #000 !important;
+  opacity: 1 !important;
+  transition: none !important;
+  animation: none !important;
+  clip-path: none !important;
+  mix-blend-mode: normal !important;
+}
