@@ -2705,3 +2705,33 @@ html.shot-guard img.about-cutout {
   clip-path: none !important;
   mix-blend-mode: normal !important;
 }
+
+/* LATEST 199: Algo(g)rave gallery = one photo at a time with small previews at each side (gallery.js) */
+.tetris.gal { display: block; position: relative; width: 100%; max-width: none; margin: 0; gap: 0; overflow: hidden; height: var(--gh, 70vh); touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+.tetris.gal .gal-slide { position: absolute; left: 50%; top: 0; height: 100%; width: fit-content; max-width: none; margin: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; height: calc(100% - 1.8rem);
+  transform-origin: 50% 50%; opacity: 0; pointer-events: none; height: calc(100% - 1.8rem);
+  transition: transform .6s cubic-bezier(.22, .8, .26, 1), opacity .5s ease; will-change: transform, opacity; }
+.tetris.gal .gal-slide.on-main { opacity: 1; pointer-events: auto; }
+.tetris.gal .gal-slide.on-side { opacity: .6; pointer-events: auto; cursor: pointer; }
+.tetris.gal .gal-slide img { display: block; width: auto; height: auto; max-width: min(48vw, 60rem); max-height: calc(var(--gh, 70vh) - 5.4rem); flex: none; }
+.tetris.gal .gal-cap { width: 0; min-width: 100%; margin: .7rem 0 0; text-align: center; font-size: .85rem; letter-spacing: .04em; font-weight: 300; color: #a3a3a3; opacity: 0; transition: opacity .4s ease; }
+.tetris.gal .gal-slide.on-main .gal-cap { opacity: 1; }
+.tetris.gal .gal-count { position: absolute; left: 0; right: 0; bottom: .2rem; margin: 0; text-align: center; font-size: .78rem; letter-spacing: .16em; color: #9a9a9a; }
+.tetris.gal .gal-arrow { position: absolute; top: 50%; transform: translateY(-50%); z-index: 5; background: none; border: 0; padding: .4rem 1rem; font: inherit; font-size: 3.4rem; line-height: 1; color: #6f6f6f; cursor: pointer; }
+.tetris.gal .gal-arrow:hover { color: #111; }
+.tetris.gal .gal-prev { left: .6rem; } .tetris.gal .gal-next { right: .6rem; }
+@media (min-width: 44.01rem) { body:has(.gal) > main { padding-top: calc(1.9rem + .25in) !important; padding-bottom: 0 !important; } }   /* content moved down another 1/4 inch from where it was (was 1.9rem under the grey line) */
+@media (max-width: 44rem) {
+  .tetris.gal .gal-slide img { max-width: 64vw; max-height: calc(var(--gh, 70vh) - 5rem); }
+  .tetris.gal .gal-arrow { display: none; }
+  .tetris.gal figure, .tetris.gal .gal-slide { scroll-snap-align: none; scroll-snap-stop: normal; }
+}
+@media (prefers-reduced-motion: reduce) { .tetris.gal .gal-slide { transition: opacity .2s linear; } }
+
+/* LATEST 200: Texts page - book image a little smaller (about 15%) on every screen size */
+main.texts-page .about-image img { zoom: .85; }
+
+/* LATEST 201: links inside the credits pop-ups are underlined and a little darker so they read as links */
+.credits-box a { color: #4a4a4a; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
+.credits-box a:hover { color: #111; }
