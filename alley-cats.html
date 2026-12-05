@@ -69,25 +69,24 @@
 
   <!-- ===== ABOUT: edit the text here ===== -->
   <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute"><defs><clipPath id="pick-shape" clipPathUnits="objectBoundingBox"><path d="M0.5,0.02 C0.80,0.02 0.97,0.09 0.97,0.30 C0.97,0.58 0.66,0.86 0.55,0.95 C0.52,0.98 0.48,0.98 0.45,0.95 C0.34,0.86 0.03,0.58 0.03,0.30 C0.03,0.09 0.20,0.02 0.5,0.02 Z"/></clipPath></defs></svg>
-  <main class="misc no-title">
-    <div class="misc-grid">
-      <section class="misc-block" id="music">
-        <h2 class="sr-only">Music</h2>
-        <div class="bands bands-solo">
-          <div class="band band-cd" id="song-seeds-half-submerged">
-            <h3 class="sr-only">Half Submerged</h3>
-            <div class="cd-box"><a class="pick cd-pick cd-link" href="https://soundcloud.com/katanacalderwood/sets/half-submerged" target="_blank" rel="noopener" data-credit="Half Submerged by Katana Calderwood" aria-label="Katana Calderwood, Half Submerged: listen on SoundCloud"><img src="images/song-seeds-half-submerged-cd.webp" alt="Katana, Half Submerged, a CD in a jewel case: teal ocean-floor pattern with light green lettering and a light green disc" width="1076" height="701"></a></div>
-          </div>
-          <div class="band band-cd" id="bad-cable">
-            <h3 class="sr-only">Bad Cable</h3>
-            <div class="cd-box"><a class="pick cd-pick cd-link" href="https://soundcloud.com/badcable" target="_blank" rel="noopener" data-credit="Bad Cable by Bad Cable" aria-label="Bad Cable: listen on SoundCloud"><img src="images/bad-cable-cd.webp" alt="Bad Cable CD in a jewel case: white distressed lettering over power lines against a dusky sky, with the disc listing Misfit Drifter and Under Mars" width="1076" height="701"></a></div>
-          </div>
-          <div class="band band-cd" id="the-alekats">
-            <h3 class="sr-only">The Alley Cats</h3>
-            <div class="cd-box"><a class="pick cd-pick cd-link" href="https://thealleycats.xyz" target="_blank" rel="noopener" aria-label="The Alley Cats, Na Cait Shr&agrave;ide: open the album page"><img src="images/alley-cats-cd.webp" alt="The Alley Cats album cover, Na Cait Shr&agrave;ide: a cracked sabre-toothed skull in white on black, with the CD sliding out of the sleeve" width="1076" height="701"></a></div>
-          </div>
-        </div>
-      </section>
+  <main>
+    <h1 class="sr-only">Music</h1>
+    <div class="gal gal-cd" role="group" aria-roledescription="carousel" aria-label="Music: CDs">
+      <button class="gal-arrow gal-prev" type="button" aria-label="Previous CD">&lsaquo;</button>
+      <div class="gal-slide" data-i="0" id="song-seeds-half-submerged">
+        <div class="cd-box"><a draggable="false" class="pick cd-pick cd-link" href="https://soundcloud.com/katanacalderwood/sets/half-submerged" target="_blank" rel="noopener" data-credit="Half Submerged by Katana Calderwood" aria-label="Katana Calderwood, Half Submerged: listen on SoundCloud"><img draggable="false" decoding="async" loading="eager" src="images/song-seeds-half-submerged-cd.webp" alt="Katana, Half Submerged, a CD in a jewel case: teal ocean-floor pattern with light green lettering and a light green disc" width="1076" height="701"></a></div>
+        <p class="gal-cap">Half Submerged · Katana Calderwood</p>
+      </div>
+      <div class="gal-slide" data-i="1" id="bad-cable">
+        <div class="cd-box"><a draggable="false" class="pick cd-pick cd-link" href="https://soundcloud.com/badcable" target="_blank" rel="noopener" data-credit="Bad Cable by Bad Cable" aria-label="Bad Cable: listen on SoundCloud"><img draggable="false" decoding="async" loading="eager" src="images/bad-cable-cd.webp" alt="Bad Cable CD in a jewel case: white distressed lettering over power lines against a dusky sky, with the disc listing Misfit Drifter and Under Mars" width="1076" height="701"></a></div>
+        <p class="gal-cap">Bad Cable</p>
+      </div>
+      <div class="gal-slide" data-i="2" id="the-alekats">
+        <div class="cd-box"><a draggable="false" class="pick cd-pick cd-link" href="https://thealleycats.xyz" target="_blank" rel="noopener" aria-label="The Alley Cats, Na Cait Shr&agrave;ide: open the album page"><img draggable="false" decoding="async" loading="eager" src="images/alley-cats-cd.webp" alt="The Alley Cats album cover, Na Cait Shr&agrave;ide: a cracked sabre-toothed skull in white on black, with the CD sliding out of the sleeve" width="1076" height="701"></a></div>
+        <p class="gal-cap">Na Cait Shràide · The Alley Cats</p>
+      </div>
+      <button class="gal-arrow gal-next" type="button" aria-label="Next CD">&rsaquo;</button>
+      <p class="gal-count" aria-live="polite">1 / 3</p>
     </div>
   </main>
 
@@ -96,5 +95,6 @@
   </footer>
   <script src="music.js"></script>
   <script src="scplayer.js"></script>
+  <script src="gallery.js"></script>
 </body>
 </html>

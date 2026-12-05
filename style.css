@@ -2735,3 +2735,29 @@ main.texts-page .about-image img { zoom: .85; }
 /* LATEST 201: links inside the credits pop-ups are underlined and a little darker so they read as links */
 .credits-box a { color: #4a4a4a; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
 .credits-box a:hover { color: #111; }
+
+/* LATEST 202: Music page - the CDs use the same one-at-a-time gallery as Algo(g)rave (gallery.js) */
+.gal.gal-cd { display: block; position: relative; width: 100%; max-width: none; margin: 0; overflow: hidden; height: var(--gh, 70vh); touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+.gal-cd .gal-slide { position: absolute; left: 50%; top: 0; width: fit-content; height: calc(100% - 1.8rem); margin: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  transform-origin: 50% 50%; opacity: 0; pointer-events: none; transition: transform .6s cubic-bezier(.22, .8, .26, 1), opacity .5s ease; will-change: transform, opacity; }
+.gal-cd .gal-slide.on-main { opacity: 1; pointer-events: auto; }
+.gal-cd .gal-slide.on-side { opacity: .6; pointer-events: auto; cursor: pointer; }
+.gal-cd .cd-box { width: min(46vw, calc((var(--gh, 70vh) - 5.4rem) * 1.535), 40rem); margin: 0; flex: none; }
+.gal-cd .pick.cd-pick { display: block; width: 100%; }
+.gal-cd .pick.cd-pick img { display: block; width: 100%; height: auto; }
+.gal-cd .gal-cap { width: 0; min-width: 100%; margin: .7rem 0 0; text-align: center; font-size: .85rem; letter-spacing: .04em; font-weight: 300; color: #8d8d8d; opacity: 0; transition: opacity .4s ease; white-space: normal; }
+.gal-cd .gal-slide.on-main .gal-cap { opacity: 1; }
+.gal-cd .gal-count { position: absolute; left: 0; right: 0; bottom: .2rem; margin: 0; text-align: center; font-size: .78rem; letter-spacing: .16em; color: #9a9a9a; }
+.gal-cd .gal-arrow { position: absolute; top: 50%; transform: translateY(-50%); z-index: 5; background: none; border: 0; padding: .4rem 1rem; font: inherit; font-size: 3.4rem; line-height: 1; color: #6f6f6f; cursor: pointer; }
+.gal-cd .gal-arrow:hover { color: #111; }
+.gal-cd .gal-prev { left: .6rem; } .gal-cd .gal-next { right: .6rem; }
+@media (max-width: 44rem) { .gal-cd .cd-box { width: min(66vw, calc((var(--gh, 70vh) - 5rem) * 1.535)); } .gal-cd .gal-arrow { display: none; } }
+@media (prefers-reduced-motion: reduce) { .gal-cd .gal-slide { transition: opacity .2s linear; } }
+
+/* LATEST 203: phones only - the gallery (Algo(g)rave photos, Music CDs) turns vertical: previous above, next below, swipe up / down */
+@media (max-width: 44rem) {
+  .tetris.gal, .gal.gal-cd { touch-action: pan-x; }
+  .tetris.gal .gal-slide, .gal-cd .gal-slide { top: 50%; height: auto; }
+  .tetris.gal .gal-slide img { max-width: 64vw; max-height: calc(var(--gh, 70vh) * .5 - 1rem); }
+  .gal-cd .cd-box { width: min(66vw, calc((var(--gh, 70vh) * .5 - 1rem) * 1.535)); }
+}
