@@ -2620,7 +2620,7 @@ main.contact-page .about-text .cv-page, main.contact-page .about-text .cv-left {
   --ew: 490.7px; --el: 3.5vw; --et: 19.9px;                 /* where the header logo sits (large screens) */
   --f: 22vh; --e: calc(100vh + var(--f));
   position: fixed; inset: 0; z-index: 9999; pointer-events: auto;
-  animation: intro-edge 1.5s cubic-bezier(.65, 0, .25, 1) 5.2s both, intro-gone .02s linear 6.8s forwards;
+  animation: intro-edge 1.5s cubic-bezier(.65, 0, .25, 1) 5.2s both, intro-gone .02s linear 7.1s forwards;
 }
 @keyframes intro-gone { 0%, 50% { transform: none; } 100% { transform: translateY(-300%); } }
 #intro .iv { position: absolute; inset: 0; background: #000;
@@ -2651,8 +2651,9 @@ main.contact-page .about-text .cv-page, main.contact-page .about-text .cv-left {
 #intro .lg i.k0 { --s: 596; } #intro .lg i.k4 { --s: 289; } #intro .lg i.k9 { --s: -54; }
 @keyframes intro-spread { from { transform: translateX(calc(var(--w) * var(--s) / 1500)); } to { transform: none; } }
 /* the real header logo fades in as the intro logo lands on it */
-.intro-page .site-header .brand { animation: intro-brand .4s linear 6.35s both !important; }
+.intro-page .site-header .brand { animation: intro-brand .35s linear 6.7s both !important; }
 @keyframes intro-brand { from { opacity: 0; } to { opacity: 1; } }
+/* hand-off: the intro logo has fully landed (6.7s). The real header logo then fades in UNDER the identical, still fully opaque intro logo, and the overlay is removed only once the header logo is 100% there (7.1s), so there is no ghost, no dip and no jump */
 /* header logo position per screen size (so the intro logo lands exactly on it) */
 @media (max-width: 1500px) { #intro { --el: 25.6px; } }
 @media (max-width: 1119px) { #intro { --ew: 396.3px; --el: 32px; --et: 25.5px; } }
