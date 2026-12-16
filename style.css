@@ -2762,3 +2762,7 @@ main.texts-page .about-image img { zoom: .85; }
   .tetris.gal .gal-slide img { max-width: 64vw; max-height: calc(var(--gh, 70vh) * .5 - 1rem); }
   .gal-cd .cd-box { width: min(66vw, calc((var(--gh, 70vh) * .5 - 1rem) * 1.535)); }
 }
+
+/* LATEST 204: flipbook link beside the booklet title */
+.bookbar .book-flip { margin-left: .6rem; color: inherit; text-decoration: underline; text-underline-offset: .3em; white-space: nowrap; }
+.bookbar .book-flip:hover { color: #fff; }
